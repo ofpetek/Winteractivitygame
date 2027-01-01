@@ -17,7 +17,7 @@ Dükkân uçağın arkasındadır: Glock 17, MP5, AK-47, Roketatar, Minigun ve �
 
 ## Tuşlar
 
-- **Kabin:** WASD yürü, fare bak, E konuş/al/ver, F tokat, G bırak
+- **Kabin:** WASD yürü, fare bak, E konuş/al/ver, F tokat, R yakasından tut ve fırlat, 0–5 veya Q silah, sol tık ateş, G bırak
 - **Uçağın tepesi:** WASD yürü, sol tık ateş, 1–5 silah, R şarjör, E kabine in
 - **Pilot:** E gaz, Q yavaşla/fren, ok tuşları yön, C kamera, O otopilot ve kabin
 - **Valiz:** ← durdur, → geçir, yasak eşyaya tıkla
@@ -30,5 +30,6 @@ Telefonda dokunmatik düğmeler kendiliğinden çıkar.
 - `js/core.js`: çizim motoru, ses, kontroller, arayüz
 - `js/models.js`: uçak, F-16, silahlar, insanlar, ülkeler (silah fiyatları `GUNS`, ülkeler `LANDS` içinde)
 - `js/cabin.js`, `js/roof.js`, `js/pilot.js`, `js/luggage.js`: dört görev (yolcu sözleri `cabin.js` içindeki `SAY` listesinde)
+- `js/brawl.js`: kabinde fırlatma ve silah (kansız, çizgi film tarzı; kemancı çocuk, kaptan ve satıcı dokunulmaz)
 - `js/main.js`: menü, dükkân, varış
 - `lib/three.min.js`: three.js 0.160.1 (MIT lisansı)
