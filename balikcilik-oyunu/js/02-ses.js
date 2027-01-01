@@ -61,5 +61,13 @@ const SND = {
   clang(v, pan) { for (const f of [2150, 3170, 4630]) this.tone('triangle', f, f * .97, .28, .1 * v, { pan, wet: .3 }); },
   grunt(v, pan) { this.tone('sawtooth', rnd(150, 200), 95, .2, .3 * v, { pan, lp: 620, q: 2, a: .02 }); },
   yell(v, pan) { const b = rnd(190, 260); this.tone('sawtooth', b, b * 1.35, .2, .2 * v, { pan, lp: 900, q: 2, a: .03, wet: .3 }); this.tone('sawtooth', b * 1.3, b * .8, .4, .22 * v, { pan, at: .2, lp: 800, q: 2, a: .03, wet: .3 }); },
+  bellow(v, pan) { const b = rnd(62, 78); this.tone('sawtooth', b * 1.3, b, 1.1, .5 * v, { pan, lp: 340, q: 3, a: .12, wet: .4 }); this.tone('sawtooth', b * 2.1, b * 1.5, .8, .2 * v, { pan, lp: 520, q: 2, a: .15, wet: .3 }); this.burst('lowpass', 420, 160, .5, .3 * v, { pan }); },
+  boar(v, pan) { for (let i = 0; i < 3; i++) this.tone('sawtooth', rnd(110, 150), 85, .13, .3 * v, { pan, at: i * .17, lp: 700, q: 3, a: .01 }); if (v > .6) this.tone('sawtooth', 620, 900, .35, .1 * v, { pan, at: .5, lp: 1700, q: 2, a: .04 }); },
+  bleat(v, pan) { this.tone('sawtooth', 430, 300, .38, .16 * v, { pan, lp: 1100, q: 3, a: .04, wet: .4 }); },
+  snarl(v, pan) { this.tone('sawtooth', 130, 85, .6, .3 * v, { pan, lp: 800, q: 4, a: .05 }); this.burst('bandpass', 900, 400, .5, .25 * v, { pan, q: 2 }); },
+  howl(v, pan) { const b = rnd(330, 400); this.tone('triangle', b * .75, b * 1.35, .7, .16 * v, { pan, a: .2, wet: .9 }); this.tone('triangle', b * 1.35, b * 1.2, 1.5, .18 * v, { pan, at: .6, a: .1, wet: .9 }); this.tone('triangle', b * 1.2, b * .7, .8, .12 * v, { pan, at: 2, a: .05, wet: .9 }); },
+  roar(v, pan) { this.tone('sawtooth', 125, 62, 1.3, .5 * v, { pan, lp: 620, q: 3, a: .1, wet: .5 }); this.burst('lowpass', 900, 240, 1, .5 * v, { pan, a: .08, wet: .4 }); },
+  hoof(v, pan) { this.burst('lowpass', 210, 70, .09, .5 * v, { pan }); this.burst('lowpass', 180, 60, .08, .35 * v, { pan, at: .07 }); },
+  thud(v, pan) { this.burst('lowpass', 260, 45, .3, .9 * Math.min(v, 1.6), { pan }); },
   cough(i) { this.burst('lowpass', 420, 110, .16, .9, { at: i }); }
 };

@@ -73,6 +73,8 @@ async function makeTextures(step) {
     const k = .72 + a * .5 + b * .18 + c * .16 + (g - .5) * .2, dry = smooth(.05, .4, fbm(u * 5 + 9, v * 5, 3, 5));
     return [lerp(.27, .47, dry) * k, lerp(.37, .4, dry) * k, lerp(.13, .2, dry) * k, .5 + a * .3 + b * .2 + g * .1];
   });
+  await nextFrame();
+  TEX.fur = surface(512, 5, (u, v) => { const a = noise(u * 90 + noise(u * 9, v * 9, 9) * 2, v * 9, 90), b = noise(u * 180, v * 18, 180), c = fbm(u * 6, v * 6, 3, 6), k = .84 + a * .34 + b * .2 + c * .24; return [k, k * .985, k * .96, .5 + a * .35 + b * .2]; });
   step('Kayalar yontuluyor');
   await nextFrame();
   TEX.rock = surface(big, 9, (u, v) => {
@@ -132,6 +134,7 @@ function makeMaterials() {
   MAT.cloth = std({ map: TEX.cloth.map, normalMap: TEX.cloth.nor, normalScale: ns(.8), roughness: .95, side: THREE.DoubleSide });
   MAT.skin = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .6, sheen: .5, sheenColor: new THREE.Color(.5, .15, .08), sheenRoughness: .5 });
   MAT.matte = std({ roughness: .9, side: THREE.DoubleSide });
+  MAT.fur = std({ map: TEX.fur.map, normalMap: TEX.fur.nor, normalScale: ns(.9), roughness: .93 });
   MAT.rock = std({ map: TEX.rock.map, normalMap: TEX.rock.nor, normalScale: ns(1.3), roughness: .92 });
   MAT.bark = std({ map: TEX.bark.map, normalMap: TEX.bark.nor, normalScale: ns(1.2), roughness: .95 });
   MAT.glass = new THREE.MeshPhysicalMaterial({ color: 0x9fc4cc, roughness: .06, metalness: .1, transparent: true, opacity: .35, side: THREE.DoubleSide });
