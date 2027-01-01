@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Yakamoz Adası</title>
+<meta name="claude:search" content="Yakamoz Adası, tarayıcıda oynanan birinci şahıs 3B balıkçılık ve av oyunu. Oyuncu fırtınada teknesi arızalanıp ıssız bir adaya düşer, oltayla balık tutar, balıkları Rıza Reis'e satar; tabanca, pompalı tüfek ve keskin nişancı tüfeği alıp martı ve kuş avlar. Turkish fishing and hunting island game, first-person, Three.js.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="scope" hidden><svg viewBox="-100 -100 200 200" aria-hidden="true"><g stroke="#0b0d0e" fill="none"><path stroke-width=".28" d="M-96 0H96M0-96V96"/><path stroke-width="1.7" d="M-97 0H-46M46 0H97M0 46V97"/><path id="mil" stroke-width=".35"/></g><circle r=".55" fill="#e2421b"/></svg><b id="zoom"></b></div>
+<div id="hud" hidden>
+  <div id="task"><small>Görev</small><p></p></div>
+  <div id="purse"><b id="money">0 ₺</b><span id="clock"></span><span id="bagn"></span></div>
+  <div id="marks"></div>
+  <div id="cross"><i></i></div><div id="hitm"></div>
+  <div id="fight" hidden><div class="bar ten"><i></i></div><div class="lab"><span>İp gerginliği</span><span id="dist"></span></div><div class="bar sta"><i></i></div><div class="lab"><span>Balığın gücü</span></div></div>
+  <div id="charge" hidden><i></i></div>
+  <div id="bite"></div><div id="prompt"></div><div id="toasts"></div>
+  <div id="slots"></div><div id="ammo"></div>
+</div>
+<div id="card" hidden><h2></h2><p></p><small></small></div>
+<div id="touch" hidden><div id="stick"><i></i></div><button id="tFire">Ateş</button><button id="tAim">Nişan</button><button id="tUse">Kullan</button><button id="tRel">Doldur</button><button id="tJump">Zıpla</button><button id="tMenu">Menü</button></div>
+<div id="sub"></div>
+<button id="skip" hidden>Atla</button>
+<section id="shop" hidden><header><div><h2>Rıza Reis</h2><p id="say"></p></div><b id="smoney"></b><button id="shopX">Kapat</button></header><div id="wares"><div id="sell"></div><div id="buy"></div></div></section>
+<section id="pause" hidden><div><h2>Mola</h2><button id="resume" class="go">Devam et</button>
+  <label>Görüntü kalitesi<select id="qual"><option value="auto">4K, akıcılığa göre ayarla</option><option value="4k">4K sabit (güçlü ekran kartı)</option><option value="mid">Ekran çözünürlüğü</option><option value="low">Hızlı (zayıf bilgisayar)</option></select></label><small id="res"></small>
+  <label>Bakış hızı<input id="sens" type="range" min=".3" max="2.5" step=".1"></label><label>Ses<input id="vol" type="range" min="0" max="1" step=".05"></label>
+  <dl id="keys"></dl><button id="wipe">Baştan başla</button></div></section>
+<section id="title" hidden><div><h1>Yakamoz Adası</h1><p>Motor sustu, tekne karaya vurdu. Oltanla geçin, avlan, adadan kurtul.</p><div class="row"><button id="start" class="go">Yeni oyun</button><button id="cont" hidden>Kaldığın yerden</button></div><small id="hint"></small></div></section>
+<section id="end" hidden><div><h1>Adadan kurtuldun</h1><p id="stats"></p><button id="stay" class="go">Adada kalmaya devam et</button></div></section>
+<div id="fade"></div>
+<div id="load"><h1>Yakamoz Adası</h1><p>Ada hazırlanıyor</p><div class="bar"><i></i></div></div>
+<script src="lib/three.bundle.js"></script>
+<script src="js/01-araclar.js"></script><script src="js/02-ses.js"></script><script src="js/03-dunya.js"></script><script src="js/04-modeller.js"></script><script src="js/05-kuslar.js"></script><script src="js/06-oyuncu.js"></script><script src="js/07-balikcilik.js"></script><script src="js/08-arayuz.js"></script><script src="js/09-ana.js"></script>
+</body>
+</html>

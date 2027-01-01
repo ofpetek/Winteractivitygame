@@ -1,0 +1,59 @@
+// Bütün sesler tarayıcıda üretilir; ses dosyası yoktur
+'use strict';
+const SND = {
+  ctx: null, vol: .8, nodes: {},
+  init() {
+    if (this.ctx) { this.ctx.resume(); return; }
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    try { this.ctx = new C(); } catch { return; }
+    const c = this.ctx; this.ctx.resume();
+    this.comp = c.createDynamicsCompressor(); this.master = c.createGain(); this.master.gain.value = this.vol; this.master.connect(this.comp); this.comp.connect(c.destination);
+    const n = this.noiseBuf = c.createBuffer(1, c.sampleRate * 3, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    // yankı
+    const ir = c.createBuffer(2, c.sampleRate * 1.8, c.sampleRate); for (let k = 0; k < 2; k++) { const q = ir.getChannelData(k); for (let i = 0; i < q.length; i++) q[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / q.length, 3.2); }
+    this.rev = c.createConvolver(); this.rev.buffer = ir; const rg = c.createGain(); rg.gain.value = .35; this.rev.connect(rg); rg.connect(this.master);
+    this.nodes.sea = this.loop('lowpass', 520, .1); this.nodes.surf = this.loop('bandpass', 1500, .03); this.nodes.wind = this.loop('bandpass', 420, .03); this.nodes.rain = this.loop('highpass', 2600, 0);
+    const e = c.createOscillator(), e2 = c.createOscillator(), eg = c.createGain(), lp = c.createBiquadFilter(); e.type = 'sawtooth'; e2.type = 'square'; e.frequency.value = 42; e2.frequency.value = 21.3; lp.type = 'lowpass'; lp.frequency.value = 260; eg.gain.value = 0; e.connect(lp); e2.connect(lp); lp.connect(eg); eg.connect(this.master); e.start(); e2.start();
+    this.nodes.engine = { gain: eg.gain, e, e2 };
+  },
+  setVol(v) { this.vol = v; if (this.ctx) this.master.gain.value = v; },
+  loop(type, f, g) {
+    const c = this.ctx, s = c.createBufferSource(), q = c.createBiquadFilter(), a = c.createGain(); s.buffer = this.noiseBuf; s.loop = true; q.type = type; q.frequency.value = f; q.Q.value = .6; a.gain.value = g; s.connect(q); q.connect(a); a.connect(this.master); s.start(0, Math.random() * 2); return { gain: a.gain, f: q.frequency };
+  },
+  out(vol, pan = 0, wet = 0) {
+    const c = this.ctx, g = c.createGain(); g.gain.value = vol; let n = g;
+    if (c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); n = p; }
+    n.connect(this.master); if (wet) { const w = c.createGain(); w.gain.value = wet; n.connect(w); w.connect(this.rev); } return g;
+  },
+  burst(type, f0, f1, dur, vol, o = {}) {   // filtrelenmiş gürültü patlaması
+    if (!this.ctx) return; const c = this.ctx, t = c.currentTime + (o.at || 0), s = c.createBufferSource(), q = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = this.noiseBuf; q.type = type; q.Q.value = o.q || .7; q.frequency.setValueAtTime(f0, t); q.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(1, t + (o.a || .003)); g.gain.exponentialRampToValueAtTime(.0008, t + dur);
+    s.connect(q); q.connect(g); g.connect(this.out(vol, o.pan, o.wet)); s.start(t, Math.random() * 2); s.stop(t + dur + .05);
+  },
+  tone(type, f0, f1, dur, vol, o = {}) {
+    if (!this.ctx) return; const c = this.ctx, t = c.currentTime + (o.at || 0), s = c.createOscillator(), g = c.createGain(); s.type = type; s.frequency.setValueAtTime(f0, t); s.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(1, t + (o.a || .005)); g.gain.exponentialRampToValueAtTime(.0008, t + dur);
+    let n = s; if (o.lp) { const q = c.createBiquadFilter(); q.type = 'bandpass'; q.frequency.value = o.lp; q.Q.value = o.q || 1.5; s.connect(q); n = q; }
+    n.connect(g); g.connect(this.out(vol, o.pan, o.wet)); s.start(t); s.stop(t + dur + .05);
+  },
+  shot(k) {
+    if (k === 'pistol') { this.burst('lowpass', 5200, 300, .22, .8, { wet: .5 }); this.tone('triangle', 190, 45, .14, .6); }
+    if (k === 'shotgun') { this.burst('lowpass', 3600, 160, .42, 1.15, { wet: .8 }); this.tone('triangle', 120, 30, .25, .9); }
+    if (k === 'sniper') { this.burst('lowpass', 7000, 120, .6, 1.25, { wet: 1.2 }); this.burst('highpass', 3000, 900, .08, .6); this.tone('triangle', 150, 26, .32, 1); }
+  },
+  click(f = 1900, v = .16, at = 0) { this.burst('bandpass', f, f * .7, .04, v, { q: 4, at }); },
+  coin() { [1180, 1570, 2090].forEach((f, i) => this.tone('sine', f, f, .32, .1, { at: i * .07 })); },
+  good() { [392, 523, 659, 784].forEach((f, i) => this.tone('triangle', f, f, .4, .1, { at: i * .09, wet: .3 })); },
+  splash(v = 1, pan = 0) { this.burst('bandpass', 900, 380, .45, .4 * v, { pan, q: .8 }); this.burst('highpass', 2400, 1400, .3, .14 * v, { pan, at: .04 }); },
+  step(s) { if (s === 'water') this.burst('bandpass', 700, 420, .2, .12); else if (s === 'wood') this.burst('lowpass', 420, 150, .1, .28); else if (s === 'sand') this.burst('bandpass', 1100, 600, .13, .07); else this.burst('bandpass', 1900, 900, .1, .055); },
+  flap(v, pan) { for (let i = 0; i < 5; i++) this.burst('bandpass', 620, 300, .07, .25 * v, { pan, at: i * .075 }); },
+  gull(v, pan) { const n = 1 + Math.floor(rnd(4)), b = rnd(900, 1150); for (let i = 0; i < n; i++) { this.tone('sawtooth', b * 1.35, b * .8, .26, .1 * v, { pan, at: i * .33, lp: 1800, q: 1.3, a: .05, wet: .3 }); } },
+  crow(v, pan) { for (let i = 0; i < 2 + rnd(2); i++) this.tone('sawtooth', 520, 400, .22, .13 * v, { pan, at: i * .36, lp: 1150, q: 3, a: .03 }); },
+  duck(v, pan) { for (let i = 0; i < 1 + rnd(3); i++) this.tone('sawtooth', 340, 250, .13, .15 * v, { pan, at: i * .2, lp: 950, q: 3, a: .015 }); },
+  goose(v, pan) { this.tone('sawtooth', 380, 520, .24, .16 * v, { pan, lp: 1000, q: 2, a: .04, wet: .4 }); },
+  partridge(v, pan) { for (let i = 0; i < 4; i++) this.tone('sawtooth', 720, 560, .09, .09 * v, { pan, at: i * .13, lp: 1500, q: 4 }); },
+  thunder() { this.burst('lowpass', 900, 60, 2.8, 1.3, { wet: 1, a: .05 }); this.burst('lowpass', 240, 45, 3, 1.1, { at: .35, a: .3 }); },
+  crash() { this.burst('lowpass', 2600, 90, 1.1, 1.6, { wet: .8 }); for (let i = 0; i < 7; i++) this.burst('bandpass', rnd(500, 1600), 200, .16, .8, { at: rnd(.8), q: 3 }); this.tone('triangle', 90, 24, .9, 1.2); },
+  cough(i) { this.burst('lowpass', 420, 110, .16, .9, { at: i }); }
+};
