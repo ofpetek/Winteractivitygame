@@ -38,6 +38,7 @@ const SND = {
     n.connect(g); g.connect(this.out(vol, o.pan, o.wet)); s.start(t); s.stop(t + dur + .05);
   },
   shot(k) {
+    if (k === 'roket') this.rocket();
     if (k === 'pistol') { this.burst('lowpass', 5200, 300, .22, .8, { wet: .5 }); this.tone('triangle', 190, 45, .14, .6); }
     if (k === 'shotgun') { this.burst('lowpass', 3600, 160, .42, 1.15, { wet: .8 }); this.tone('triangle', 120, 30, .25, .9); }
     if (k === 'minigun') { this.burst('lowpass', 4200, 420, .075, .5, { wet: .12 }); this.tone('triangle', 150, 62, .055, .36); }
@@ -69,5 +70,12 @@ const SND = {
   roar(v, pan) { this.tone('sawtooth', 125, 62, 1.3, .5 * v, { pan, lp: 620, q: 3, a: .1, wet: .5 }); this.burst('lowpass', 900, 240, 1, .5 * v, { pan, a: .08, wet: .4 }); },
   hoof(v, pan) { this.burst('lowpass', 210, 70, .09, .5 * v, { pan }); this.burst('lowpass', 180, 60, .08, .35 * v, { pan, at: .07 }); },
   thud(v, pan) { this.burst('lowpass', 260, 45, .3, .9 * Math.min(v, 1.6), { pan }); },
+  blast(v, pan) { this.burst('lowpass', 2400, 60, 1.4, 1.1 * Math.min(v, 1.6), { pan, wet: .9 }); this.tone('triangle', 95, 24, .7, .9 * Math.min(v, 1.6), { pan }); this.burst('bandpass', 1500, 300, .35, .4 * Math.min(v, 1.6), { pan, at: .05 }); },
+  rocket() { this.burst('bandpass', 1700, 320, .9, 1, { wet: .6, q: .6 }); this.burst('lowpass', 1400, 90, .5, 1, { wet: .5 }); this.tone('triangle', 120, 34, .25, .8); },
+  zroar(v, pan) { v = Math.min(v, 1.5); for (const [k, g] of [[1, .55], [1.5, .3], [2.02, .2]]) { this.tone('sawtooth', 62 * k, 148 * k, .7, g * v, { pan, lp: 700 * k, q: 1.6, a: .12, wet: 1 }); this.tone('sawtooth', 150 * k, 44 * k, 2.1, g * v, { pan, at: .6, lp: 560 * k, q: 1.6, a: .05, wet: 1 }); } this.burst('bandpass', 1500, 320, 2.3, .55 * v, { pan, a: .25, wet: .9, q: .9 }); this.tone('square', 31, 24, 2.4, .3 * v, { pan, a: .2 }); },
+  zstep(v, pan) { v = Math.min(v, 1.6); this.burst('lowpass', 210, 34, .8, 1.5 * v, { pan, wet: .5 }); this.tone('triangle', 58, 22, .55, 1.1 * v, { pan }); },
+  zcharge(v, pan) { v = Math.min(v, 1.4); this.tone('sawtooth', 70, 620, 2.3, .22 * v, { pan, lp: 900, q: 2, a: .5, wet: .5 }); this.tone('sine', 220, 1500, 2.4, .12 * v, { pan, a: .8, wet: .6 }); },
+  zbeam(v, pan) { v = Math.min(v, 1.4); this.burst('bandpass', 1500, 900, 3.4, .75 * v, { pan, a: .05, q: 1.2, wet: .5 }); this.tone('sawtooth', 96, 74, 3.5, .4 * v, { pan, lp: 520, q: 1.5, a: .04, wet: .4 }); this.tone('square', 690, 560, 3.4, .06 * v, { pan, a: .04, wet: .4 }); },
+  zwhoosh(v, pan) { this.burst('bandpass', 260, 900, .9, 1.1 * Math.min(v, 1.4), { pan, a: .35, q: .8, wet: .4 }); },
   cough(i) { this.burst('lowpass', 420, 110, .16, .9, { at: i }); }
 };

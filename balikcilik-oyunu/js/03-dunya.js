@@ -236,13 +236,14 @@ function updateLight(scene, focus, dt, force) {
   mix3(U.uSunCol.value, [1, .42, .14], [1, .93, .8], smooth(.0, .36, e)).multiplyScalar(smooth(-.06, .05, e) * (1 - st * .95));
   U.uCloud.value = .47 + .36 * st; U.uNight.value = nite * (1 - st); U.uFlash.value = W.flash;
   mix3(U.uCloudLit.value, [.03, .038, .06], [1.05, 1.05, 1.06], day).lerp(_c.setRGB(1.15, .55, .32), dusk * .7).multiplyScalar(1 - st * .7); mix3(U.uCloudDark.value, [.008, .012, .024], [.42, .5, .6], day).lerp(_c.setRGB(.34, .2, .27), dusk * .7).multiplyScalar(1 - st * .6);
+  const ash = W.ash || 0; if (ash) { const q = .05 + .5 * day; U.uZen.value.lerp(_c.setRGB(q * .22, q * .3, q * .24), .8); U.uHor.value.lerp(_c.setRGB(q * .72, q * .82, q * .5), .78); U.uCloud.value = .74; U.uCloudLit.value.lerp(_c.setRGB(q * .8, q * .95, q * .6), .75); U.uCloudDark.value.lerp(_c.setRGB(q * .2, q * .25, q * .2), .75); U.uNight.value *= .2; }
   const s = LIGHT.sun, sunOn = e > -.03; if (sunOn) { s.color.copy(U.uSunCol.value); const m = Math.max(s.color.r, .001); s.color.multiplyScalar(1 / m); s.intensity = 3.7 * smooth(-.03, .16, e) * (1 - st * .9); } else { s.color.setRGB(.5, .66, 1); s.intensity = .42 * smooth(-.03, -.14, e) * (1 - st * .5); }
   s.color.lerp(_c.setRGB(.8, .9, 1.2), clamp(W.flash)); s.intensity += W.flash * 2.2;
-  const dir = sunOn ? sd : U.uMoon.value, D = V3().copy(dir); D.y = Math.max(D.y, .09); D.normalize(); const tx = 84 / s.shadow.mapSize.x * 4; // gölge titremesini önle
+  if (ash) s.intensity *= .72; const dir = sunOn ? sd : U.uMoon.value, D = V3().copy(dir); D.y = Math.max(D.y, .09); D.normalize(); const tx = 84 / s.shadow.mapSize.x * 4; // gölge titremesini önle
   const f = V3(Math.round(focus.x / tx) * tx, Math.round(focus.y), Math.round(focus.z / tx) * tx); s.target.position.copy(f); s.position.copy(f).addScaledVector(D, 130);
   LIGHT.hemi.color.copy(U.uHor.value).lerp(U.uZen.value, .4); LIGHT.hemi.intensity = .55 + nite * 1.1; LIGHT.hemi.groundColor.copy(U.uHor.value).multiply(_c.setRGB(.62, .52, .36));
   SEAU.uLight.value.copy(U.uHor.value).multiplyScalar(.75).add(_c.copy(s.color).multiplyScalar(s.intensity * .16 * Math.max(D.y, .15))); SEAU.uAmp.value = lerp(1, 6, st); SHARED.uWind.value = 1 + st * 2;
-  scene.fog.color.copy(U.uHor.value).multiplyScalar(1.1); scene.fog.density = lerp(.0021, .006, st); SEAU.uFogD.value = lerp(.0017, .0062, st);
+  scene.fog.color.copy(U.uHor.value).multiplyScalar(1.1); scene.fog.density = lerp(ash ? .0026 : .0021, .006, st); SEAU.uFogD.value = lerp(.0017, .0062, st);
   LIGHT.envT -= dt; if (LIGHT.envT < 0 || force) { LIGHT.envT = 14; const fl = U.uFlash.value, sc = U.uSunCol.value.clone(); U.uFlash.value = 0; U.uSunCol.value.multiplyScalar(.25); const r = LIGHT.pm.fromScene(LIGHT.es, 0, .1, 100); if (LIGHT.env) LIGHT.env.dispose(); LIGHT.env = r; scene.environment = r.texture; U.uFlash.value = fl; U.uSunCol.value.copy(sc); }
   scene.environmentIntensity = .8;
 }
