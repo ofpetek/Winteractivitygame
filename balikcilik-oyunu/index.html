@@ -16,7 +16,7 @@
   <div id="task"><small>Görev</small><p></p></div>
   <div id="purse"><b id="money">0 ₺</b><span id="clock"></span><span id="raid"></span><span id="bagn"></span></div>
   <div id="marks"></div><canvas id="map" aria-label="Küçük harita"></canvas><div id="hp" hidden><div class="bar"><i></i></div><span>Can</span></div>
-  <div id="boss" hidden><span>Atomzilla</span><div class="bar"><i></i></div></div>
+  <div id="boss" hidden><span>Atomzilla</span><div class="bar"><i></i></div><div id="heads"><div class="bar"><i></i></div><div class="bar"><i></i></div><div class="bar"><i></i></div></div></div>
   <div id="cross"><i></i></div><div id="hitm"></div>
   <div id="fight" hidden><div class="bar ten"><i></i></div><div class="lab"><span>İp gerginliği</span><span id="dist"></span></div><div class="bar sta"><i></i></div><div class="lab"><span>Balığın gücü</span></div></div>
   <div id="charge" hidden><i></i></div>
@@ -24,10 +24,11 @@
   <div id="slots"></div><div id="ammo"></div>
 </div>
 <div id="card" hidden><h2></h2><p></p><small></small></div>
-<div id="touch" hidden><div id="stick"><i></i></div><button id="tFire">Ateş</button><button id="tAim">Nişan</button><button id="tUse">Kullan</button><button id="tRel">Doldur</button><button id="tJump">Zıpla</button><button id="tMenu">Menü</button></div>
+<div id="touch" hidden><div id="stick"><i></i></div><button id="tFire">Ateş</button><button id="tAim">Nişan</button><button id="tUse">Kullan</button><button id="tRel">Doldur</button><button id="tJump">Zıpla</button><button id="tMenu">Menü</button><button id="tCmd" hidden>Geri</button></div>
 <div id="sub"></div>
 <button id="skip" hidden>Atla</button>
 <section id="shop" hidden><header><div><h2>Rıza Reis</h2><p id="say"></p></div><b id="smoney"></b><button id="shopX">Kapat</button></header><div id="wares"><div id="sell"></div><div id="buy"></div></div></section>
+<section id="chart" hidden><div><h2>Nereye gidelim?</h2><div id="ports"></div><button id="chartX">Vazgeç</button></div></section>
 <section id="pause" hidden><div><h2>Mola</h2><button id="resume" class="go">Devam et</button>
   <label>Görüntü kalitesi<select id="qual"><option value="auto">4K, akıcılığa göre ayarla</option><option value="4k">4K sabit (güçlü ekran kartı)</option><option value="mid">Ekran çözünürlüğü</option><option value="low">Hızlı (zayıf bilgisayar)</option></select></label><small id="res"></small>
   <label>Bakış hızı<input id="sens" type="range" min=".3" max="2.5" step=".1"></label><label>Ses<input id="vol" type="range" min="0" max="1" step=".05"></label>
@@ -37,6 +38,6 @@
 <div id="fade"></div>
 <div id="load"><h1>Yakamoz Adası</h1><p>Ada hazırlanıyor</p><div class="bar"><i></i></div></div>
 <script src="lib/three.bundle.js"></script>
-<script src="js/01-araclar.js"></script><script src="js/02-ses.js"></script><script src="js/03-dunya.js"></script><script src="js/04-modeller.js"></script><script src="js/05-kuslar.js"></script><script src="js/05b-hayvanlar.js"></script><script src="js/06-oyuncu.js"></script><script src="js/07-balikcilik.js"></script><script src="js/08-arayuz.js"></script><script src="js/08b-korsanlar.js"></script><script src="js/08c-volkan.js"></script><script src="js/09-ana.js"></script>
+<script src="js/01-araclar.js"></script><script src="js/02-ses.js"></script><script src="js/03-dunya.js"></script><script src="js/04-modeller.js"></script><script src="js/05-kuslar.js"></script><script src="js/05b-hayvanlar.js"></script><script src="js/06-oyuncu.js"></script><script src="js/07-balikcilik.js"></script><script src="js/08-arayuz.js"></script><script src="js/08b-korsanlar.js"></script><script src="js/08c-volkan.js"></script><script src="js/08d-ordu.js"></script><script src="js/08e-ejder.js"></script><script src="js/09-ana.js"></script>
 </body>
 </html>
