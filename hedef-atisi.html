@@ -456,11 +456,14 @@ function draw(){
  moveGun();rd.render(sc,cam);
  const c=$('cross');c.style.transform=`translate(${aim.x}px,${aim.y}px) scale(${1+gun.kick*.45})`;c.classList.toggle('load',reloadT>0);if(reloadT>0)$('ringp').style.strokeDashoffset=170*reloadT/wp.rl;
 }
-let last=0,slowT=0,seen=0,warmF=0;
+let last=0,slowT=0,seen=0,warmF=0,huge=0;
 function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;
  if(mode!=='pause'&&mode!=='shop')update(dt);draw();
  // Cihaz zorlanırsa önce 4K kapanır, gerekirse çözünürlük kademe kademe iner
- if(!(want4k&&forced)&&raw<3&&++warmF>4){slowT+=raw;seen++;if(seen===70||slowT>2.5){if(slowT/seen>.034){if(want4k){want4k=false;build();toast('Bu cihaz 4K’da yavaşladı, ekranının kendi çözünürlüğüne geçildi.')}else if(lowK>.7){lowK*=.8;build()}}slowT=seen=0}}}
+ if(want4k&&forced||document.hidden)return;
+ huge=raw>.5?huge+1:0;if(++warmF>4&&raw<.5){slowT+=raw;seen++}
+ if(huge>2||seen===70){if(huge>2||slowT/seen>.034)lower();slowT=seen=huge=0}}
+function lower(){if(want4k){want4k=false;build();toast('Bu cihaz 4K’da yavaşladı, ekranının kendi çözünürlüğüne geçildi.')}else if(lowK>.7){lowK*=.8;build()}}
 
 /* ---------- Arayüz ---------- */
 function hud(){$('score').textContent=tl(money);$('combo').textContent='x'+mult()*power();const nx=TIERS[tier+1];document.querySelectorAll('[data-shop]').forEach(b=>b.classList.toggle('hot',!!nx&&money>=nx.cost||GUNS.some(w=>!owned.includes(w.id)&&money>=w.cost)));$('time').textContent=Math.ceil(time);const st=$('ammo').style;st.setProperty('--b1',TIERS[tier].c[0]);st.setProperty('--b2',TIERS[tier].c[1]);$('ammo').classList.toggle('many',wp.mag>10);st.setProperty('--n',Math.ceil(wp.mag/2));$('ammo').innerHTML=Array.from({length:wp.mag},(_,i)=>`<i class="b ${i<ammo?'':'off'}"></i>`).join('');$('ammo').setAttribute('aria-label',`Kalan mermi: ${ammo}`)}
