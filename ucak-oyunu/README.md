@@ -1,0 +1,34 @@
+# Tokat Havayolları
+
+Tarayıcıda oynanan 3 boyutlu uçak oyunu. Kurulum gerekmez: `index.html` dosyasına çift tıkla.
+
+Klasörü bir bütün olarak taşı; `lib` ve `js` klasörleri olmadan oyun açılmaz.
+
+## Görevler
+
+| Görev | Ne yaparsın | Kazanç |
+| --- | --- | --- |
+| Valiz kontrolü | Röntgende yasak eşyayı bulur, valizi durdurur ya da geçirirsin | Valiz başına 30–80 ₺ |
+| Hostes | Mutfaktan ürün alıp isteyen yolcuya götürür, kaba yolcuya tokat atarsın | 25–45 ₺ |
+| Kaptan pilot | 9 ülke arasında kalkar, halkalardan geçer, inersin | İniş başına 300 ₺ ve üstü |
+| F-16 savaşı | Uçağın tepesinde dalga dalga gelen F-16'larla savaşırsın | Uçak başına 100 ₺ |
+
+Dükkân uçağın arkasındadır: Glock 17, MP5, AK-47, Roketatar, Minigun ve çelik yelek.
+
+## Tuşlar
+
+- **Kabin:** WASD yürü, fare bak, E konuş/al/ver, F tokat, G bırak
+- **Uçağın tepesi:** WASD yürü, sol tık ateş, 1–5 silah, R şarjör, E kabine in
+- **Pilot:** E gaz, Q yavaşla/fren, ok tuşları yön, C kamera, O otopilot ve kabin
+- **Valiz:** ← durdur, → geçir, yasak eşyaya tıkla
+- **Her yerde:** P veya Esc mola
+
+Telefonda dokunmatik düğmeler kendiliğinden çıkar.
+
+## Dosyalar
+
+- `js/core.js`: çizim motoru, ses, kontroller, arayüz
+- `js/models.js`: uçak, F-16, silahlar, insanlar, ülkeler (silah fiyatları `GUNS`, ülkeler `LANDS` içinde)
+- `js/cabin.js`, `js/roof.js`, `js/pilot.js`, `js/luggage.js`: dört görev (yolcu sözleri `cabin.js` içindeki `SAY` listesinde)
+- `js/main.js`: menü, dükkân, varış
+- `lib/three.min.js`: three.js 0.160.1 (MIT lisansı)
