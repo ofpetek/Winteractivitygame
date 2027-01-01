@@ -40,6 +40,7 @@ const SND = {
   shot(k) {
     if (k === 'pistol') { this.burst('lowpass', 5200, 300, .22, .8, { wet: .5 }); this.tone('triangle', 190, 45, .14, .6); }
     if (k === 'shotgun') { this.burst('lowpass', 3600, 160, .42, 1.15, { wet: .8 }); this.tone('triangle', 120, 30, .25, .9); }
+    if (k === 'minigun') { this.burst('lowpass', 4200, 420, .075, .5, { wet: .12 }); this.tone('triangle', 150, 62, .055, .36); }
     if (k === 'sniper') { this.burst('lowpass', 7000, 120, .6, 1.25, { wet: 1.2 }); this.burst('highpass', 3000, 900, .08, .6); this.tone('triangle', 150, 26, .32, 1); }
   },
   click(f = 1900, v = .16, at = 0) { this.burst('bandpass', f, f * .7, .04, v, { q: 4, at }); },
@@ -55,5 +56,10 @@ const SND = {
   partridge(v, pan) { for (let i = 0; i < 4; i++) this.tone('sawtooth', 720, 560, .09, .09 * v, { pan, at: i * .13, lp: 1500, q: 4 }); },
   thunder() { this.burst('lowpass', 900, 60, 2.8, 1.3, { wet: 1, a: .05 }); this.burst('lowpass', 240, 45, 3, 1.1, { at: .35, a: .3 }); },
   crash() { this.burst('lowpass', 2600, 90, 1.1, 1.6, { wet: .8 }); for (let i = 0; i < 7; i++) this.burst('bandpass', rnd(500, 1600), 200, .16, .8, { at: rnd(.8), q: 3 }); this.tone('triangle', 90, 24, .9, 1.2); },
+  horn() { for (const [f, v] of [[98, .3], [147, .2], [196, .1]]) this.tone('sawtooth', f, f * 1.01, 2.4, v, { a: .25, wet: .7, lp: 500, q: .5 }); for (let i = 0; i < 6; i++) this.burst('lowpass', 170, 55, .3, .8, { at: 2.2 + i * .42, wet: .4 }); },
+  musket(v, pan) { this.burst('lowpass', 2800, 150, .45, 1.1 * v, { pan, wet: .7 }); this.tone('triangle', 110, 32, .2, .6 * v, { pan }); },
+  clang(v, pan) { for (const f of [2150, 3170, 4630]) this.tone('triangle', f, f * .97, .28, .1 * v, { pan, wet: .3 }); },
+  grunt(v, pan) { this.tone('sawtooth', rnd(150, 200), 95, .2, .3 * v, { pan, lp: 620, q: 2, a: .02 }); },
+  yell(v, pan) { const b = rnd(190, 260); this.tone('sawtooth', b, b * 1.35, .2, .2 * v, { pan, lp: 900, q: 2, a: .03, wet: .3 }); this.tone('sawtooth', b * 1.3, b * .8, .4, .22 * v, { pan, at: .2, lp: 800, q: 2, a: .03, wet: .3 }); },
   cough(i) { this.burst('lowpass', 420, 110, .16, .9, { at: i }); }
 };

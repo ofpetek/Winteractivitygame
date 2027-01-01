@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Yakamoz Adası</title>
-<meta name="claude:search" content="Yakamoz Adası, tarayıcıda oynanan birinci şahıs 3B balıkçılık ve av oyunu. Oyuncu fırtınada teknesi arızalanıp ıssız bir adaya düşer, oltayla balık tutar, balıkları Rıza Reis'e satar; tabanca, pompalı tüfek ve keskin nişancı tüfeği alıp martı ve kuş avlar. Turkish fishing and hunting island game, first-person, Three.js.">
+<meta name="claude:search" content="Yakamoz Adası, tarayıcıda oynanan birinci şahıs 3B balıkçılık ve av oyunu. Oyuncu fırtınada teknesi arızalanıp ıssız bir adaya düşer, oltayla balık tutar, balıkları Rıza Reis'e satar; silah alıp martı ve kuş avlar, yirmi dakikada bir gelen korsan baskınını püskürtür, küçük haritayla yolunu bulur. Turkish fishing and hunting island game, first-person, Three.js.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="stil.css">
@@ -11,10 +11,11 @@
 <body>
 <canvas id="c"></canvas>
 <div id="scope" hidden><svg viewBox="-100 -100 200 200" aria-hidden="true"><g stroke="#0b0d0e" fill="none"><path stroke-width=".28" d="M-96 0H96M0-96V96"/><path stroke-width="1.7" d="M-97 0H-46M46 0H97M0 46V97"/><path id="mil" stroke-width=".35"/></g><circle r=".55" fill="#e2421b"/></svg><b id="zoom"></b></div>
+<div id="hurt"></div>
 <div id="hud" hidden>
   <div id="task"><small>Görev</small><p></p></div>
-  <div id="purse"><b id="money">0 ₺</b><span id="clock"></span><span id="bagn"></span></div>
-  <div id="marks"></div>
+  <div id="purse"><b id="money">0 ₺</b><span id="clock"></span><span id="raid"></span><span id="bagn"></span></div>
+  <div id="marks"></div><canvas id="map" aria-label="Küçük harita"></canvas><div id="hp" hidden><div class="bar"><i></i></div><span>Can</span></div>
   <div id="cross"><i></i></div><div id="hitm"></div>
   <div id="fight" hidden><div class="bar ten"><i></i></div><div class="lab"><span>İp gerginliği</span><span id="dist"></span></div><div class="bar sta"><i></i></div><div class="lab"><span>Balığın gücü</span></div></div>
   <div id="charge" hidden><i></i></div>
@@ -35,6 +36,6 @@
 <div id="fade"></div>
 <div id="load"><h1>Yakamoz Adası</h1><p>Ada hazırlanıyor</p><div class="bar"><i></i></div></div>
 <script src="lib/three.bundle.js"></script>
-<script src="js/01-araclar.js"></script><script src="js/02-ses.js"></script><script src="js/03-dunya.js"></script><script src="js/04-modeller.js"></script><script src="js/05-kuslar.js"></script><script src="js/06-oyuncu.js"></script><script src="js/07-balikcilik.js"></script><script src="js/08-arayuz.js"></script><script src="js/09-ana.js"></script>
+<script src="js/01-araclar.js"></script><script src="js/02-ses.js"></script><script src="js/03-dunya.js"></script><script src="js/04-modeller.js"></script><script src="js/05-kuslar.js"></script><script src="js/06-oyuncu.js"></script><script src="js/07-balikcilik.js"></script><script src="js/08-arayuz.js"></script><script src="js/08b-korsanlar.js"></script><script src="js/09-ana.js"></script>
 </body>
 </html>
