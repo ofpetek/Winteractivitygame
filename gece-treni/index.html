@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Gece yarısı treni</title>
-<meta name="claude:search" content="Gece yarısı karda giden bir trende geçen, tek kişilik katil kim oyunu. Her turda rastgele bir katil, bir dedektif ve beş masum dağıtılır; oyuncu yolcularla konuşur, görev yapar, uyur ve katili bulmaya ya da yakalanmamaya çalışır. Kesit halinde çizilmiş kırmızı vagonlar ve karlı dağlar. Among Us, Mafya ve murder mystery benzeri, Türkçe bir gizli rol oyunu.">
+<meta name="claude:search" content="Gece yarısı karda giden bir trende geçen, tek kişilik katil kim oyunu. Her turda rastgele bir katil, bir dedektif ve beş masum dağıtılır; oyuncu yolcularla konuşur, görev yapar, uyur ve katili bulmaya ya da yakalanmamaya çalışır. Üç boyutlu, çatısı açılan kırmızı vagonlar, ay ışığı ve karlı dağlar; 4K çizim seçeneği. Among Us, Mafya ve murder mystery benzeri, Türkçe bir gizli rol oyunu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Limelight&display=swap">
@@ -26,6 +26,7 @@ button:hover{background:#fff}button:active{transform:translateY(1px)}
 /* giriş */
 #giris{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(20px + var(--st)) max(5vw,18px) calc(20px + var(--sb));pointer-events:none;color:#fff}
 #giris>*{pointer-events:auto}
+#giris{background:linear-gradient(rgba(6,14,24,.55),transparent 34%)}
 #giris h1{font-size:clamp(40px,6vw,68px);color:var(--krem);text-shadow:0 3px 0 var(--koyu)}
 #giris .alt{display:flex;gap:18px 32px;align-items:center;flex-wrap:wrap;background:var(--koyu);margin:0 calc(-1*max(5vw,18px)) calc(-20px - var(--sb));padding:18px max(5vw,18px) calc(18px + var(--sb));border-top:3px solid var(--pir)}
 #giris .alt p{flex:1 1 300px;max-width:66ch;color:var(--krem)}
@@ -55,6 +56,13 @@ button:hover{background:#fff}button:active{transform:translateY(1px)}
 #sag #sayac{background:rgba(19,36,48,.86);color:#fff;border-radius:6px;padding:5px 9px;font-size:14px;font-weight:600;display:grid;gap:4px;white-space:nowrap;justify-items:end}
 #sayac .n{display:flex;gap:3px}#sayac .n i{width:8px;height:12px;border-radius:2px;background:#4b6270}#sayac .n i.d{background:var(--pir)}
 #canta{display:flex;gap:9px;align-items:center}#canta span{display:flex;align-items:center;gap:3px}#canta .ik{width:18px;height:18px}
+
+#etiketler{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#etiketler div{position:absolute;left:0;top:0;display:grid;justify-items:center;gap:4px;width:max-content}
+#etiketler b{font:600 14px/1.35 'Barlow Semi Condensed',sans-serif;color:#fff;background:rgba(12,24,34,.72);border-radius:5px;padding:1px 8px}
+#etiketler p{background:var(--kagit);color:var(--ink);font-weight:600;font-size:15px;line-height:1.25;border-radius:11px;padding:7px 12px;max-width:230px;text-align:center;text-wrap:balance}
+#etiketler p.u{background:var(--kir);color:#fff;font-size:22px;padding:4px 16px}
+#etiketler i{width:54px;height:7px;border-radius:4px;background:rgba(12,24,34,.8);padding:1px}#etiketler u{display:block;height:5px;border-radius:3px;background:var(--pir)}
 
 /* haberler ve eylemler */
 #haber{position:fixed;left:calc(10px + var(--sl));bottom:calc(12px + var(--sb));width:min(390px,calc(100vw - 250px));display:flex;flex-direction:column;gap:5px;pointer-events:none}
@@ -105,7 +113,8 @@ ul{margin:0;padding-left:20px;display:grid;gap:5px}
  #harita span{font-size:0;height:16px}#harita i{top:20px}#haber{width:calc(100vw - 20px);bottom:auto;top:calc(190px + var(--st));align-items:center}#haber p{font-size:14px}#haber p:nth-last-child(n+3){display:none}
  #kart{padding:16px 16px 18px}.rol{grid-template-columns:92px minmax(0,1fr)}.rol canvas{width:92px;height:115px}
 }
-@media(max-height:520px){#giris h1{font-size:44px}#kart{padding-block:12px;gap:9px}#haber p:nth-last-child(n+3){display:none}.tup{height:110px}#buz{height:150px}}
+@media(max-height:520px){#giris{background:linear-gradient(rgba(6,14,24,.55),transparent 34%)}
+#giris h1{font-size:44px}#kart{padding-block:12px;gap:9px}#haber p:nth-last-child(n+3){display:none}.tup{height:110px}#buz{height:150px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -126,7 +135,7 @@ ul{margin:0;padding-left:20px;display:grid;gap:5px}
     <div class="bilet" id="saat"><b id="sa">00:00</b><span id="faz"></span><div id="cubuk"><i></i></div></div>
     <div id="orta"><div id="harita" aria-hidden="true"></div><div id="hedef"></div></div>
     <div id="sag">
-      <div><button id="defter" aria-label="Defteri aç (N)" title="Defter (N)"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM6 3v18M10 8h5M10 12h5M3 7h3M3 12h3M3 17h3"/></svg></button><button id="sesd" aria-label="Sesi aç ya da kapat (M)" title="Ses (M)"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="ac" d="M16 9a4 4 0 010 6M18.500 6.500a8 8 0 010 11"/><path class="kp" d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
+      <div><button id="kamera" aria-label="Kamera açısını değiştir (V)" title="Kamera (V)"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg></button><button id="kalite" aria-label="Görüntü kalitesini değiştir" title="Görüntü kalitesi">4K</button><button id="defter" aria-label="Defteri aç (N)" title="Defter (N)"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM6 3v18M10 8h5M10 12h5M3 7h3M3 12h3M3 17h3"/></svg></button><button id="sesd" aria-label="Sesi aç ya da kapat (M)" title="Ses (M)"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="ac" d="M16 9a4 4 0 010 6M18.500 6.500a8 8 0 010 11"/><path class="kp" d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
       <span id="rozet"></span>
       <div id="sayac"><span id="gs"></span><span class="n" id="gn"></span><span id="canta"></span></div>
     </div>
@@ -141,6 +150,8 @@ ul{margin:0;padding-left:20px;display:grid;gap:5px}
 
 <script src="oyun.js"></script>
 <script src="cizim.js"></script>
+<script src="three.min.js"></script>
+<script src="cizim3b.js"></script>
 <script src="arayuz.js"></script>
 </body>
 </html>
