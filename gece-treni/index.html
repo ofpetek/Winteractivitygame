@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Gece yarısı treni</title>
-<meta name="claude:search" content="Gece yarısı karda giden bir trende geçen, tek kişilik katil kim oyunu. Her turda rastgele bir katil, bir dedektif ve beş masum dağıtılır; oyuncu yolcularla konuşur, görev yapar, uyur ve katili bulmaya ya da yakalanmamaya çalışır. Üç boyutlu, çatısı açılan kırmızı vagonlar, ay ışığı ve karlı dağlar; 4K çizim seçeneği. Among Us, Mafya ve murder mystery benzeri, Türkçe bir gizli rol oyunu.">
+<meta name="claude:search" content="Gece yarısı karda giden bir trende geçen, tek kişilik katil kim oyunu. Her turda rastgele bir katil, bir dedektif ve beş masum dağıtılır; oyuncu yolcularla konuşur, görev yapar, uyur ve katili bulmaya ya da yakalanmamaya çalışır. Karakterin gözünden ya da yukarıdan izlenen üç boyutlu kırmızı vagonlar, ay ışığı ve karlı dağlar; 4K çizim seçeneği. Among Us, Mafya ve murder mystery benzeri, Türkçe bir gizli rol oyunu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Limelight&display=swap">
@@ -63,6 +63,10 @@ button:hover{background:#fff}button:active{transform:translateY(1px)}
 #etiketler p{background:var(--kagit);color:var(--ink);font-weight:600;font-size:15px;line-height:1.25;border-radius:11px;padding:7px 12px;max-width:230px;text-align:center;text-wrap:balance}
 #etiketler p.u{background:var(--kir);color:#fff;font-size:22px;padding:4px 16px}
 #etiketler i{width:54px;height:7px;border-radius:4px;background:rgba(12,24,34,.8);padding:1px}#etiketler u{display:block;height:5px;border-radius:3px;background:var(--pir)}
+
+#nisan{position:fixed;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(12,24,34,.65);pointer-events:none}
+#tehlike{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 130px 50px #b3122f;transition:opacity .15s}#tehlike.ac{opacity:1}
+#gecis{position:fixed;inset:0;background:#050b12;pointer-events:none;opacity:0}#gecis.ac{animation:gec 1.3s ease-out}@keyframes gec{from{opacity:1}30%{opacity:1}to{opacity:0}}
 
 /* haberler ve eylemler */
 #haber{position:fixed;left:calc(10px + var(--sl));bottom:calc(12px + var(--sb));width:min(390px,calc(100vw - 250px));display:flex;flex-direction:column;gap:5px;pointer-events:none}
@@ -145,6 +149,7 @@ ul{margin:0;padding-left:20px;display:grid;gap:5px}
   <div id="ruh" hidden><span>Öldün. Ruh olarak gezip izleyebilirsin.</span><button class="ana" id="atla">Sona atla</button></div>
   <div id="uyuma" hidden>Uyuyorsun…</div>
 </div>
+<div id="nisan" hidden></div><div id="tehlike"></div><div id="gecis"></div>
 <div id="cubuklu" hidden><i></i></div>
 <div id="perde" hidden><div id="kart" role="dialog" aria-modal="false" tabindex="-1"></div></div>
 

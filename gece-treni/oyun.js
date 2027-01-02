@@ -146,12 +146,12 @@ function kilitli(o) {   // uyku saatinde içinde sahibi olan oda kilitlidir
 }
 function gecilir(x, y) {
   const v = vagonAt(x), ic = x >= v.x + 12 && x <= v.x + v.w - 12;
-  if (!ic) return x > 12 && x < TREN_W - 12 && y >= 180 && y <= 232;
+  if (!ic) return x > 12 && x < TREN_W - 12 && y >= 184 && y <= 230;
   if (y > 244) return false;
   if (v.odalar) {
     if (y < 172) {
       const o = ODALAR.find(o => x >= o.x && x < o.x + o.w);
-      if (y > 122) { if (!o || Math.abs(x - o.kapi) > 17) return false; }
+      if (y > 122) { if (!o || Math.abs(x - o.kapi) > 13) return false; }
       else if (!o || x < o.x + 13 || x > o.x + o.w - 13 || y < 14) return false;
     }
   } else if (y < 14) return false;
@@ -346,7 +346,13 @@ function bittiMi() {
 }
 
 /* ---------- Oyuncunun yapabilecekleri ---------- */
-const enYakin = (p, l, d) => l.filter(k => bolge(k) === bolge(p) && uzak(k, p) < d).sort((a, b) => uzak(a, p) - uzak(b, p))[0];
+let bakisYon = null;          // karakterin gözünden oynarken bakılan yön (radyan), yoksa null
+const sapma = (p, k) => { let a = Math.atan2(p.x - k.x, p.y - k.y) - bakisYon; a = Math.abs(a % (Math.PI * 2)); return a > Math.PI ? Math.PI * 2 - a : a; };
+function enYakin(p, l, d) {
+  const y = l.filter(k => bolge(k) === bolge(p) && uzak(k, p) < d);
+  if (p.i !== G.ben || bakisYon === null) return y.sort((a, b) => uzak(a, p) - uzak(b, p))[0];
+  return y.filter(k => sapma(p, k) < (d > 200 ? Math.atan(18 / uzak(k, p)) + .05 : .8)).sort((a, b) => sapma(p, a) - sapma(p, b))[0];
+}
 function eylemler() {
   const p = G.kisi[G.ben], l = [];
   if (!p || !p.sag || p.uyku || p.is || G.bitti) return l;
