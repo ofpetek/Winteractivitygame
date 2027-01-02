@@ -9,6 +9,7 @@ Klasörü bir bütün olarak taşı; `lib` ve `js` klasörleri olmadan oyun aç�
 | Görev | Ne yaparsın | Kazanç |
 | --- | --- | --- |
 | Valiz kontrolü | Röntgende yasak eşyayı bulur, valizi durdurur ya da geçirirsin | Valiz başına 30–80 ₺ |
+| Bagaj yükleme | Fil, nükleer bomba, zürafa, piyano ve valizleri sırtlayıp rampadan bagaja taşırsın | Yük başına 20–250 ₺ |
 | Hostes | Mutfaktan ürün alıp isteyen yolcuya götürür, kaba yolcuya tokat atarsın | 25–45 ₺ |
 | Kaptan pilot | 9 ülke arasında kalkar, halkalardan geçer, inersin | İniş başına 300 ₺ ve üstü |
 | F-16 savaşı | Uçağın tepesinde dalga dalga gelen F-16'larla savaşırsın | Uçak başına 100 ₺ |
@@ -18,6 +19,7 @@ Dükkân uçağın arkasındadır: Glock 17, MP5, AK-47, Roketatar, Minigun ve �
 ## Tuşlar
 
 - **Kabin:** WASD yürü, fare bak, E konuş/al/ver, F tokat, R yakasından tut ve fırlat, 0–5 veya Q silah, sol tık ateş, G bırak
+- **Bagaj:** WASD yürü, Shift koş, E sırtla/bırak/yerleştir, R fırlat (bombayı sarsma!)
 - **Uçağın tepesi:** WASD yürü, sol tık ateş, 1–5 silah, R şarjör, E kabine in
 - **Pilot:** E gaz, Q yavaşla/fren, ok tuşları yön, C kamera, O otopilot ve kabin
 - **Valiz:** ← durdur, → geçir, yasak eşyaya tıkla
@@ -31,5 +33,6 @@ Telefonda dokunmatik düğmeler kendiliğinden çıkar.
 - `js/models.js`: uçak, F-16, silahlar, insanlar, ülkeler (silah fiyatları `GUNS`, ülkeler `LANDS` içinde)
 - `js/cabin.js`, `js/roof.js`, `js/pilot.js`, `js/luggage.js`: dört görev (yolcu sözleri `cabin.js` içindeki `SAY` listesinde)
 - `js/brawl.js`: kabinde fırlatma ve silah (kansız, çizgi film tarzı; kemancı çocuk, kaptan ve satıcı dokunulmaz)
+- `js/cargo.js`: bagaj yükleme (yükler ve ödülleri `LOADS` listesinde)
 - `js/main.js`: menü, dükkân, varış
 - `lib/three.min.js`: three.js 0.160.1 (MIT lisansı)
