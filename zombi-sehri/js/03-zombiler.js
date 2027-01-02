@@ -77,7 +77,7 @@ const Z = {
   },
   get max() { return TOUCH ? 62 : Gfx.q === 0 ? 85 : 135; },
   spawn(kind, x, z, o = {}) {
-    const t = ZT[kind], D = [.75, 1, 1.3][G.save.set.diff], n = G.run ? G.run.day : 1; const e = { kind, t, x, z, y: -1.9 * (o.rise ? 1 : 0), rise: o.rise ? 1 : 0, yaw: rnd(6.28), sc: rnd(...t.sc), hp: t.hp * D * (kind === 'dev' ? 1 + (n - 1) * .22 : 1 + Math.min(1.2, (n - 1) * .07)), sp: rnd(...t.sp) * (kind === 'dev' ? 1 : Math.min(1.35, 1 + (n - 1) * .035)) * (G.save.set.diff === 0 ? .85 : 1), ph: rnd(6.28), seed: Math.random(), w: 0, at: 0, ch: 0, cd: rnd(.5), fl: 0, head: 0, agg: !!o.agg, dx: 0, dz: 0, kx: 0, kz: 0, think: rnd(.2), dead: 0, gr: rnd(1, 9), c: pick([[.5, .18, .15], [.2, .3, .42], [.55, .5, .4], [.24, .32, .22], [.42, .36, .2], [.3, .3, .32], [.4, .24, .36], [.62, .6, .55]]), wx: 0, wz: 0, wt: 0, sl: 0, th: rnd(3, 6) };
+    const t = ZT[kind], D = [.65, .85, 1.3][G.save.set.diff], n = G.run ? G.run.day : 1; const e = { kind, t, x, z, y: -1.9 * (o.rise ? 1 : 0), rise: o.rise ? 1 : 0, yaw: rnd(6.28), sc: rnd(...t.sc), hp: t.hp * D * (kind === 'dev' ? 1 + (n - 1) * .22 : 1 + Math.min(1.2, (n - 1) * .07)), sp: rnd(...t.sp) * (kind === 'dev' ? 1 : Math.min(1.35, 1 + (n - 1) * .035)) * [.78, .9, 1][G.save.set.diff], ph: rnd(6.28), seed: Math.random(), w: 0, at: 0, ch: 0, cd: rnd(.5), fl: 0, head: 0, agg: !!o.agg, dx: 0, dz: 0, kx: 0, kz: 0, think: rnd(.2), dead: 0, gr: rnd(1, 9), c: pick([[.5, .18, .15], [.2, .3, .42], [.55, .5, .4], [.24, .32, .22], [.42, .36, .2], [.3, .3, .32], [.4, .24, .36], [.62, .6, .55]]), wx: 0, wz: 0, wt: 0, sl: 0, th: rnd(3, 6) };
     e.max = e.hp; this.all.push(e); return e;
   },
   // oyuncunun görmediği, yolu açık bir yer bulur
