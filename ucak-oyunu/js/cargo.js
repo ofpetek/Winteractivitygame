@@ -44,7 +44,7 @@ const loadModel = k => {
   return g;
 };
 // Kabindeki yolcular alttaki yükü duyar
-const holdLines = () => { const c = G.save.cargo || [], o = []; if (G.save.tx) o.push('Taksici yetiştirdi, yoksa kaçırıyordum!', 'Taksiden sonra uçak çok sakin geldi.'); if (c.includes('tank')) o.push('Bagajda tank mı var?!', 'Alt kattan palet sesi geliyor.'); if (c.includes('fil')) o.push('Aşağıdan fil sesi mi geldi?', 'Uçak neden arkaya yatık?'); if (c.includes('bomba')) o.push('Bagajda bir şey bip bip ediyor…', 'Valizim hafif yeşil parlıyor, normal mi?'); if (c.includes('inek')) o.push('Kahvenin sütü çok taze!'); if (c.includes('zurafa')) o.push('Yerden bir zürafa bana bakıyor!'); if (c.includes('piyano')) o.push('Aşağıda biri piyano çalıyor.'); if (c.includes('ordek')) o.push('Vak vak diyen kim?'); return o; };
+const holdLines = () => { const c = G.save.cargo || [], o = []; if (G.save.wash) o.push('Uçak mis gibi kokuyor, yeni mi yıkandı?', 'Camlar tertemiz, bulutları sayabiliyorum.'); if (G.save.tx) o.push('Taksici yetiştirdi, yoksa kaçırıyordum!', 'Taksiden sonra uçak çok sakin geldi.'); if (c.includes('tank')) o.push('Bagajda tank mı var?!', 'Alt kattan palet sesi geliyor.'); if (c.includes('fil')) o.push('Aşağıdan fil sesi mi geldi?', 'Uçak neden arkaya yatık?'); if (c.includes('bomba')) o.push('Bagajda bir şey bip bip ediyor…', 'Valizim hafif yeşil parlıyor, normal mi?'); if (c.includes('inek')) o.push('Kahvenin sütü çok taze!'); if (c.includes('zurafa')) o.push('Yerden bir zürafa bana bakıyor!'); if (c.includes('piyano')) o.push('Aşağıda biri piyano çalıyor.'); if (c.includes('ordek')) o.push('Vak vak diyen kim?'); return o; };
 
 const Cargo = {
   title: 'Bagaj yükleme', look: true, stick: true, exposure: 1.02,

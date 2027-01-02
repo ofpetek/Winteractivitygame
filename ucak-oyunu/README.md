@@ -11,11 +11,12 @@ Klasörü bir bütün olarak taşı; `lib` ve `js` klasörleri olmadan oyun aç�
 | Valiz kontrolü | Röntgende yasak eşyayı bulur, valizi durdurur ya da geçirirsin | Valiz başına 30–80 ₺ |
 | Taksi | Şehirde bekleyen yolcuları alır, otoyoldan havalimanına yetiştirirsin | Yolcu başına 70–158 ₺ |
 | Bagaj yükleme | Fil, nükleer bomba, zürafa, piyano ve valizleri sırtlayıp rampadan bagaja taşırsın | Yük başına 20–250 ₺ |
+| Uçak yıkama | Çamurlu uçağı su, köpük ve fırçayla temizlersin, platformla tepesine çıkarsın | Her %10 için 40 ₺, bitince 200–300 ₺ |
 | Hostes | Mutfaktan ürün alıp isteyen yolcuya götürür, kaba yolcuya tokat atarsın | 25–45 ₺ |
 | Kaptan pilot | 9 ülke arasında kalkar, halkalardan geçer, inersin | İniş başına 300 ₺ ve üstü |
 | F-16 savaşı | Uçağın tepesinde dalga dalga gelen F-16'larla savaşırsın | Uçak başına 100 ₺ |
 
-Dükkân uçağın arkasındadır: Glock 17, MP5, AK-47, Roketatar, Minigun ve çelik yelek.
+Dükkân uçağın arkasındadır: Glock 17, MP5, AK-47, Roketatar, Minigun ve çelik yelek. Menüdeki dükkânda temizlik rafı da var: elektrikli su tabancası, köpük hortumu, döner fırça ve kalkan platform.
 
 ## Tuşlar
 
@@ -23,6 +24,7 @@ Dükkân uçağın arkasındadır: Glock 17, MP5, AK-47, Roketatar, Minigun ve �
 - **Bagaj:** WASD yürü, Shift koş, E sırtla/bırak/yerleştir, R fırlat (bombayı sarsma!)
 - **Tank (bagaj görevinde):** E bin/in, WASD sür, fare nişan, sol tık ateş; rampadan bagaja sürünce park eder
 - **Taksi:** WASD sür, Boşluk el freni, E korna
+- **Yıkama:** sol tık fışkırt, 1–4 veya Q alet, E platforma bin/in, Boşluk yukarı, C aşağı, B dükkân
 - **Uçağın tepesi:** WASD yürü, sol tık ateş, 1–5 silah, R şarjör, E kabine in
 - **Pilot:** E gaz, Q yavaşla/fren, ok tuşları yön, C kamera, O otopilot ve kabin
 - **Valiz:** ← durdur, → geçir, yasak eşyaya tıkla
@@ -39,5 +41,6 @@ Telefonda dokunmatik düğmeler kendiliğinden çıkar.
 - `js/cargo.js`: bagaj yükleme (yükler ve ödülleri `LOADS` listesinde)
 - `js/tank.js`: sürülebilen tank, atış alanı ve devrilen eşyalar
 - `js/taxi.js`: şehir, trafik ve taksi (yolcu sözleri `SAY.taksi` listesinde)
+- `js/wash.js`: uçak yıkama (aletler `TOOLS`, fiyatlar `WSHOP` listesinde)
 - `js/main.js`: menü, dükkân, varış
 - `lib/three.min.js`: three.js 0.160.1 (MIT lisansı)
