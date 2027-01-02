@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kış Panayırı Atış Standı</title>
-<meta name="claude:search" content="Türkçe, üç boyutlu (3B, WebGL) ve 4K destekli, silahla hedef vurma oyunu. Oyuncu 60 saniye boyunca karlı bir panayır standında hareket eden teneke ördekleri, hedef tahtalarını, kardan adamları ve yıldızları vurup para kazanır, mağazadan Glock 17, MP5, Desert Eagle ve AK-47 ile kazancı ikiye katlayan mermiler alır, penguenlerden kaçınır. Shooting gallery, arcade shooter, carnival target game.">
+<meta name="claude:search" content="Türkçe, üç boyutlu (3B, WebGL) ve 4K destekli, silahla hedef vurma oyunu. Oyuncu 60 saniye boyunca karlı bir panayır standında hareket eden teneke ördekleri, hedef tahtalarını, kardan adamları ve yıldızları vurup para kazanır, mağazadan Glock 17, MP5, Desert Eagle, AK-47 ve minigun ile kazancı ikiye katlayan mermiler alır, penguenlerden kaçınır. Shooting gallery, arcade shooter, carnival target game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -20,6 +20,8 @@ h1,h2,.num,button{font-family:"Baloo 2","Arial Black",sans-serif;font-weight:800
 .sign{background:var(--cream);color:var(--deep);border-radius:12px;padding:5px 16px 7px;box-shadow:0 4px 0 #3e0811;text-align:center;line-height:1.1}
 .sign span{display:block;font-size:13px;font-weight:800}
 .num{font-size:clamp(20px,2.4vw,34px);font-variant-numeric:tabular-nums}
+.num.long{font-size:clamp(13px,1.5vw,22px);line-height:1.5}.purse{overflow-wrap:anywhere}.score{overflow-wrap:anywhere}
+#ammo.count{display:flex;gap:8px;font:800 24px/1 "Baloo 2",sans-serif;min-width:74px}
 .low{background:var(--sun)}
 button{font-size:15px;min-height:44px;padding:8px 16px;border:0;border-radius:12px;background:var(--cream);color:var(--deep);box-shadow:0 4px 0 #3e0811;cursor:pointer;pointer-events:auto}
 button:hover{background:#fff}
@@ -87,7 +89,7 @@ li b{display:block;color:var(--sun);font-weight:800;font-size:16px}
   <h1>Kış Panayırı Atış Standı</h1>
   <p>60 saniyen var. Hedefleri vur, para kazan, mağazadan yeni silahlar ve kazancını katlayan mermiler al.</p>
   <ul id="guide"></ul>
-  <p class="keys">Fareyle nişan al, tıklayıp ateş et. Sağ tık veya R doldurur, P duraklatır. MP5 ve AK-47 basılı tutunca seri ateş eder. Telefonda hedefe dokun.</p>
+  <p class="keys">Fareyle nişan al, tıklayıp ateş et. Sağ tık veya R doldurur, P duraklatır. MP5, AK-47 ve minigun basılı tutunca seri ateş eder. Telefonda hedefe dokun.</p>
   <div class="acts"><button class="big" id="go">Başla</button><button data-shop>Mağaza</button></div>
 </div></div>
 <div class="panel" id="paused" hidden><div class="card"><h2>Oyun durdu</h2><p>Hazır olduğunda kaldığın yerden devam et.</p><div class="acts"><button class="big" id="resume">Devam et</button><button data-shop>Mağaza</button></div></div></div>
@@ -118,8 +120,9 @@ const GUNS=[
  {id:'glock',n:'Glock 17',cost:1500,mag:17,cd:.11,rl:.8,x:1,k:.8,sp:0,pad:3,s:[.26,2500,.85,190]},
  {id:'mp5',n:'MP5',cost:8000,mag:30,cd:.078,rl:1.2,x:1,auto:1,k:.4,sp:9,pad:0,s:[.14,3000,.5,210]},
  {id:'deagle',n:'Desert Eagle',cost:15000,mag:7,cd:.3,rl:1.1,x:3,k:1.7,sp:0,pad:12,s:[.55,1300,1.2,110]},
- {id:'ak47',n:'AK-47',cost:40000,mag:30,cd:.1,rl:1.4,x:2,auto:1,k:.75,sp:14,pad:0,s:[.24,1700,.75,130]}];
-const gunInfo=w=>`${w.mag} mermi, ${w.auto?'seri atış':'tek atış'}${w.x>1?', kazanç x'+w.x:''}`;
+ {id:'ak47',n:'AK-47',cost:40000,mag:30,cd:.1,rl:1.4,x:2,auto:1,k:.75,sp:14,pad:0,s:[.24,1700,.75,130]},
+ {id:'minigun',n:'Minigun',cost:250000,mag:200,cd:.045,rl:2.2,x:100000000000000000000000000n,auto:1,k:.35,sp:17,pad:2,s:[.11,2200,.5,105]}];
+const gunInfo=w=>`${w.mag} mermi, ${w.auto?'seri atış':'tek atış'}${w.x>1?', kazanç x'+num(w.x):''}`;
 /* Mermi seviyeleri: her seviye kazancı bir öncekinin iki katına çıkarır. c: iki metal rengi, f: namlu ışığı */
 const TIERS=[
  {n:'Pirinç mermi',cost:0,c:['#a86f1a','#ffdc7a'],f:'255,180,70'},
@@ -128,16 +131,20 @@ const TIERS=[
  {n:'Altın mermi',cost:20000,c:['#d99a00','#fff27a'],f:'255,220,60'},
  {n:'Buz mermi',cost:60000,c:['#1791a8','#b8fbff'],f:'90,230,255'},
  {n:'Yıldız mermi',cost:200000,c:['#c2257f','#ffb3e2'],f:'255,90,190'}];
-const tl=n=>n.toLocaleString('tr-TR')+' ₺';
+// Para BigInt tutulur: minigun çarpanıyla bile son kuruşuna kadar tam kalır. Ekranda trilyondan sonrası adıyla kısaltılır.
+const UNITS=['trilyon','katrilyon','kentilyon','sekstilyon','septilyon','oktilyon','nonilyon','desilyon','undesilyon','dodesilyon'];
+const exact=n=>BigInt(n).toLocaleString('tr-TR');
+function num(n){n=BigInt(n);if(n<10n**12n)return exact(n);const i=Math.min(UNITS.length-1,Math.floor((n.toString().length-13)/3)),u=10n**BigInt(12+i*3),d=String(n%u*100n/u).padStart(2,'0').replace(/0+$/,'');return exact(n/u)+(d?','+d:'')+' '+UNITS[i]}
+const tl=n=>num(n)+' ₺',big=v=>{try{const n=BigInt(v||0);return n>0n?n:0n}catch(e){return 0n}};
 
 /* ---------- Oyun durumu ---------- */
-let mode='idle',score=0,time=ROUND,streak=0,best=0,shots=0,hits=0,ammo=8,reloadT=0,clock=0,cool=0,lastTick=99;
+let mode='idle',score=0n,time=ROUND,streak=0,best=0,shots=0,hits=0,ammo=8,reloadT=0,clock=0,cool=0,lastTick=99;
 let targets=[],gap=[0,0,0],popT=2,starT=6,clockT=13;
-let record=0,money=0,tier=0,back='idle',wp=GUNS[0],owned=['stand'],firing=false;
-try{record=+localStorage.getItem('hedef-rekor')||0;money=Math.max(0,Math.floor(+localStorage.getItem('hedef-para'))||0);tier=clamp(Math.floor(+localStorage.getItem('hedef-mermi'))||0,0,TIERS.length-1)}catch(e){}
+let record=0n,money=0n,tier=0,back='idle',wp=GUNS[0],owned=['stand'],firing=false;
+try{record=big(localStorage.getItem('hedef-rekor'));money=big(localStorage.getItem('hedef-para'));tier=clamp(Math.floor(+localStorage.getItem('hedef-mermi'))||0,0,TIERS.length-1)}catch(e){}
 try{const o=JSON.parse(localStorage.getItem('hedef-silahlar')||'[]');owned=GUNS.filter((w,i)=>!i||o.includes(w.id)).map(w=>w.id);wp=GUNS.find(w=>owned.includes(w.id)&&w.id===localStorage.getItem('hedef-silah'))||GUNS[0]}catch(e){}
-const save=()=>{try{localStorage.setItem('hedef-para',money);localStorage.setItem('hedef-mermi',tier);localStorage.setItem('hedef-silahlar',JSON.stringify(owned));localStorage.setItem('hedef-silah',wp.id)}catch(e){}};
-const power=()=>2**tier*wp.x;
+const save=()=>{try{localStorage.setItem('hedef-para',String(money));localStorage.setItem('hedef-mermi',tier);localStorage.setItem('hedef-silahlar',JSON.stringify(owned));localStorage.setItem('hedef-silah',wp.id)}catch(e){}};
+const power=()=>2n**BigInt(tier)*BigInt(wp.x);
 const aim={x:innerWidth/2,y:innerHeight*.45},gun={x:innerWidth/2,y:innerHeight*.45,kick:0,slide:0,flash:0},keys={};
 let shake=0;
 const mult=()=>Math.min(4,1+Math.floor(streak/5));
@@ -299,7 +306,7 @@ const shells=Array.from({length:14},()=>{const m=new THREE.Mesh(cyl(.0085,.0085,
 const holeG=new THREE.CircleGeometry(1,18),holes=Array.from({length:30},()=>{const m=new THREE.Mesh(holeG,new THREE.MeshBasicMaterial({color:'#2a1118',transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));m.visible=false;sc.add(m);return{m,t:9}});let hi=0;
 const puffs=Array.from({length:10},()=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:'#e9e4e6',transparent:true,depthWrite:false,opacity:0}));sc.add(m);return{m,t:9,v:V3()}});let ui=0;
 const tracer=new THREE.Mesh(cyl(1,1,1,8),new THREE.MeshBasicMaterial({transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));tracer.visible=false;sc.add(tracer);
-function pop(p,text,col,up=0){const v=p.clone().project(cam),e=document.createElement('div');e.className='pop num';e.textContent=text;e.style.cssText=`left:${clamp((v.x+1)/2*innerWidth,80,innerWidth-80)}px;top:${Math.max(innerHeight*.16,(1-v.y)/2*innerHeight-30-up)}px;color:${col}`;$('pops').append(e);setTimeout(()=>e.remove(),950)}
+function pop(p,text,col,up=0){const v=p.clone().project(cam),e=document.createElement('div');e.className='pop num';e.textContent=text;e.style.cssText=`left:${clamp((v.x+1)/2*innerWidth,Math.min(innerWidth/2,40+text.length*9),innerWidth-Math.min(innerWidth/2,40+text.length*9))}px;top:${Math.max(innerHeight*.16,(1-v.y)/2*innerHeight-30-up)}px;color:${col}`;$('pops').append(e);setTimeout(()=>e.remove(),950)}
 
 /* ---------- Ateş ---------- */
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),tv=V3(),tc=V3();
@@ -316,8 +323,8 @@ function shoot(){
    const q=tv.copy(dir).multiplyScalar(along).add(o).distanceTo(tc),R=hr*t.u;if(q>R+pad*along)continue;const rank=along+(t.type==='penguin'?100:0);if(rank<bt){bt=rank;got=t;d=q/R;end=tv.clone()}}}
  const to=end||(wall?wall.point.clone():o.clone().addScaledVector(dir,60));
  if(got){got.dead=.001;const T=TYPES[got.type];
-  if(got.type==='penguin'){streak=0;score=Math.max(0,score-50);money=Math.max(0,money-50);pop(to,'−50 ₺','#6d0f1c');beep(330,.16,'sawtooth',.12);beep(196,.3,'sawtooth',.12,.14)}
-  else{hits++;streak++;best=Math.max(best,streak);const base=got.type==='disc'?(d<.2?50:d<.55?25:10):T.pts,add=base*mult()*power();score+=add;money+=add;
+  if(got.type==='penguin'){streak=0;score=big(score-50n);money=big(money-50n);pop(to,'−50 ₺','#6d0f1c');beep(330,.16,'sawtooth',.12);beep(196,.3,'sawtooth',.12,.14)}
+  else{hits++;streak++;best=Math.max(best,streak);const base=got.type==='disc'?(d<.2?50:d<.55?25:10):T.pts,add=BigInt(base*mult())*power();score+=add;money+=add;
    pop(to,(d<.2&&got.type==='disc'?'Tam isabet +':'+')+tl(add),'#c3272f');if(got.type==='clock'){time+=5;pop(to,'+5 saniye','#0f5a66',46)}
    got.type==='star'?[784,988,1319].forEach((f,i)=>beep(f,.22,'triangle',.2,i*.07)):sndTin(streak)}
   burst(to,tier?[...T.col,...TIERS[tier].c]:T.col,calm?6:(got.type==='star'?34:20)+tier*5,got.u);save();
@@ -330,7 +337,7 @@ function shoot(){
 }
 function reload(){if(mode!=='play'||reloadT>0||ammo===wp.mag)return;reloadT=wp.rl;beep(260,.05,'square',.1);noise(.05,2600,.25,.05);noise(.06,1800,.35,.5);noise(.05,3200,.4,wp.rl-.14)}
 
-function reset(){score=0;time=ROUND;streak=best=shots=hits=0;ammo=wp.mag;reloadT=0;clearTargets();gap=[200,200,200];popT=2;starT=5;clockT=13;lastTick=99;cool=.15;warm();hud()}
+function reset(){score=0n;time=ROUND;streak=best=shots=hits=0;ammo=wp.mag;reloadT=0;clearTargets();gap=[200,200,200];popT=2;starT=5;clockT=13;lastTick=99;cool=.15;warm();hud()}
 
 /* ---------- Ses ---------- */
 let ac,out,muted=false,nb;
@@ -386,7 +393,15 @@ const MODELS={
   R.across(quad(-66,168,-32,28),22,BLACK);R.along([[-22,28],[22,28],[18,46],[8,54],[-8,54],[-18,46]],-62,140,DARK);
   for(let i=0;i<4;i++)R.along(box(12,53,57),-30+i*36,-20+i*36,BLACK);R.across(quad(30+sl*.6,100+sl*.6,8,22),24,STEEL);
   R.across([[138,40],[186,40],[180,70],[142,62]],12,BLACK);
-  R.across([[-66,-30],[-66,20],[-250,4],[-262,-80]],17,WOOD);R.across([[-250,6],[-262,-82],[-272,-82],[-262,6]],18,BLACK);leftFingers(R,240)}}
+  R.across([[-66,-30],[-66,20],[-250,4],[-262,-80]],17,WOOD);R.across([[-250,6],[-262,-82],[-272,-82],[-262,6]],18,BLACK);leftFingers(R,240)}},
+ // axis: namluların döndüğü eksenin yüksekliği, spin: dönen parçalar
+ minigun:{m:[0,12,432],axis:12,low(R){R.cap([-60,-130,90],[-300,-350,-110],50,'#0f5a66');R.cap([-24,-104,142],[-84,-160,70],44,'#fff3d6');R.across(quad(142,172,-128,-20),14,BLACK);R.cap([-8,-88,150],[-8,-88,166],34,'#b01f2a');
+  grip(R,BLACK,24);guard(R,BLACK);R.across(quad(112,134,-120,-30),40,[86,104,62]);R.across(quad(20,112,-150,-44),44,[104,124,74]);R.across(quad(16,116,-54,-42),47,[70,86,50])},top(R){
+  R.along(oct(12,50),-64,70,DARK);R.along(oct(12,56),-20,-4,BLACK);R.along(oct(12,56),40,58,BLACK);R.along(oct(12,40),-84,-64,BLACK);R.across(quad(118,176,-44,-30),22,BLACK);
+  for(let i=0;i<7;i++)R.across([[34+i*9,-50+i*2],[40+i*9,-50+i*2],[40+i*9,-38+i*2],[34+i*9,-38+i*2]],58,[236,182,70]);
+  R.along(box(7,58,92),-44,-30,BLACK);R.along(box(7,58,92),44,58,BLACK);R.along(box(11,88,104),-56,70,DARK);R.across(quad(-54,-30,-8,8),51.5,[226,60,60]);for(let i=0;i<4;i++)R.across([[-36,-44-i*24],[-34,-44-i*24],[-34,-52-i*24],[-36,-52-i*24]],25,DARK)},
+  spin(R){R.along(oct(12,47),70,96,STEEL);R.along(oct(12,13),90,400,BLACK);for(let i=0;i<6;i++){const a=i*TAU/6,x=Math.cos(a)*29,y=Math.sin(a)*29;R.along(oct(12,10.5).map(p=>[p[0]+x,p[1]+y]),90,420,STEEL);R.along(oct(12,12.5).map(p=>[p[0]+x,p[1]+y]),408,430,BLACK)}
+   for(const z of[196,300,388])R.along(oct(12,46),z,z+12,DARK)}}
 };
 /* Parça listelerini 3B geometriye çevirir. Silahın x ekseni aynalanır, çünkü sahnede ileri yönü +z kabul edilir. */
 const METAL=[STEEL,DARK,BLACK,NICKEL,[96,106,124],[240,236,224]].map(String);
@@ -402,7 +417,8 @@ const geoOf=p=>{if(p.A)return{g:prism(p.A,p.B),c:p.c};const a=V3(-p.a[0],p.a[1],
  return{g:new THREE.CapsuleGeometry(p.r,Math.max(.1,l),8,20),c:p.c,m:new THREE.Matrix4().compose(a.add(b).multiplyScalar(.5),l>.1?new THREE.Quaternion().setFromUnitVectors(V3(0,1,0),d.normalize()):new THREE.Quaternion(),V3(1,1,1))}};
 function gunModel(id,hands){const a=parts(id,0,hands),b=parts(id,-10,hands),G0=new THREE.Group(),moving=new THREE.Group(),bin={};
  a.forEach((p,i)=>{const mv=JSON.stringify(p)!==JSON.stringify(b[i]),k=(mv?'s':'f')+(p.A&&METAL.includes(String(p.c))?'m':'p');(bin[k]??=[]).push(geoOf(p))});
- for(const k in bin){const m=new THREE.Mesh(bake(bin[k]),k[1]==='m'?metal:matte);m.castShadow=m.receiveShadow=true;(k[0]==='s'?moving:G0).add(m)}G0.add(moving);G0.userData.slide=moving;return G0}
+ for(const k in bin){const m=new THREE.Mesh(bake(bin[k]),k[1]==='m'?metal:matte);m.castShadow=m.receiveShadow=true;(k[0]==='s'?moving:G0).add(m)}G0.add(moving);G0.userData.slide=moving;
+ const M=MODELS[id];if(M.spin){const L=[],sg=new THREE.Group();M.spin({along:(xy,a,b,c)=>L.push({A:xy.map(q=>[q[0],q[1]-M.axis,a]),B:xy.map(q=>[q[0],q[1]-M.axis,b]),c})});const m=new THREE.Mesh(bake(L.map(geoOf)),metal);m.castShadow=m.receiveShadow=true;sg.add(m);sg.position.y=M.axis;G0.add(sg);G0.userData.spin=sg}return G0}
 const GK=.00098,held=new THREE.Group(),guns={};sc.add(held);held.scale.setScalar(GK);for(const w of GUNS){guns[w.id]=gunModel(w.id,true);guns[w.id].visible=false;held.add(guns[w.id])}
 const flash=glow('#ffc060',.5,0);sc.add(flash);const spike=new THREE.Mesh(new THREE.ShapeGeometry(starShape(1,.24,7)),new THREE.MeshBasicMaterial({color:'#fff0c0',transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));spike.visible=false;sc.add(spike);
 const muzzle=()=>{held.updateMatrixWorld();const m=MODELS[wp.id].m;return held.localToWorld(V3(-m[0],m[1],m[2]))};
@@ -410,7 +426,7 @@ function moveGun(){const show=mode!=='idle'&&!(mode==='shop'&&back==='idle');hel
  const rl=reloadT>0?Math.sin(Math.min(1,1-reloadT/wp.rl)*Math.PI):0,nx=gun.x/innerWidth*2-1,ny=1-gun.y/innerHeight*2,t=Math.tan(cam.fov*Math.PI/360),D=.84;
  held.position.copy(cam.localToWorld(V3(t*D*cam.aspect*nx*.24+.15*clamp(wide,.55,1),-t*D*.72-rl*.17-ny*.02-gun.kick*.006,-D+gun.kick*.045)));
  held.up.set(0,1,0);held.lookAt(tv.set(nx,ny,.5).unproject(cam).sub(cam.position).normalize().multiplyScalar(11).add(cam.position));held.rotateX(-gun.kick*.15+rl*-.5);held.rotateY(rl*.5);held.rotateZ(rl*.55);
- guns[wp.id].userData.slide.position.z=-gun.slide*56;
+ guns[wp.id].userData.slide.position.z=-gun.slide*56;const sg=guns[wp.id].userData.spin;if(sg)sg.rotation.z=gun.spin;
  const f=gun.flash,m=muzzle();flash.position.copy(m);flash.material.color.set(`rgb(${TIERS[tier].f})`);flash.material.opacity=f;flash.scale.setScalar(.12+f*.24*(.5+wp.k*.5));spike.visible=f>.15;spike.position.copy(m);spike.quaternion.copy(cam.quaternion);spike.rotateZ(shots*1.3);spike.scale.setScalar(.13*f*(.75+wp.k*.3));flashL.position.copy(m);flashL.color.copy(flash.material.color);flashL.intensity=f*(1.2+wp.k*2)}
 
 /* Mağaza ve rehber resimleri aynı 3B modellerden bir kez çekilir */
@@ -433,6 +449,7 @@ function update(dt){
  }
  const e=1-Math.exp(-dt*22);gun.x+=(aim.x-gun.x)*e;gun.y+=(aim.y-gun.y)*e;
  gun.kick*=Math.exp(-dt*13);gun.slide*=Math.exp(-dt*20);gun.flash*=Math.exp(-dt*26);shake*=Math.exp(-dt*16);
+ gun.rpm=(gun.rpm||0)+((firing&&wp.auto&&reloadT<=0?26:0)-(gun.rpm||0))*(1-Math.exp(-dt*(firing?9:2)));gun.spin=((gun.spin||0)+gun.rpm*dt)%TAU;
  if(firing&&wp.auto)shoot();
  spawn(dt);
  for(const t of targets){t.age+=dt;if(t.dead)t.dead+=dt*2.1;else t.x+=t.vx*pace()*dt;if(t.pop)t.rise=clamp(Math.min(t.age*4,(t.pop+.5-t.age)*4),0,1);place(t)}
@@ -466,27 +483,27 @@ function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000,dt=Ma
 function lower(){if(want4k){want4k=false;build();toast('Bu cihaz 4K’da yavaşladı, ekranının kendi çözünürlüğüne geçildi.')}else if(lowK>.7){lowK*=.8;build()}}
 
 /* ---------- Arayüz ---------- */
-function hud(){$('score').textContent=tl(money);$('combo').textContent='x'+mult()*power();const nx=TIERS[tier+1];document.querySelectorAll('[data-shop]').forEach(b=>b.classList.toggle('hot',!!nx&&money>=nx.cost||GUNS.some(w=>!owned.includes(w.id)&&money>=w.cost)));$('time').textContent=Math.ceil(time);const st=$('ammo').style;st.setProperty('--b1',TIERS[tier].c[0]);st.setProperty('--b2',TIERS[tier].c[1]);$('ammo').classList.toggle('many',wp.mag>10);st.setProperty('--n',Math.ceil(wp.mag/2));$('ammo').innerHTML=Array.from({length:wp.mag},(_,i)=>`<i class="b ${i<ammo?'':'off'}"></i>`).join('');$('ammo').setAttribute('aria-label',`Kalan mermi: ${ammo}`)}
+function hud(){$('score').textContent=tl(money);$('combo').textContent='x'+num(BigInt(mult())*power());for(const k of['score','combo'])$(k).classList.toggle('long',$(k).textContent.length>11);const nx=TIERS[tier+1];document.querySelectorAll('[data-shop]').forEach(b=>b.classList.toggle('hot',!!nx&&money>=nx.cost||GUNS.some(w=>!owned.includes(w.id)&&money>=w.cost)));$('time').textContent=Math.ceil(time);const st=$('ammo').style;st.setProperty('--b1',TIERS[tier].c[0]);st.setProperty('--b2',TIERS[tier].c[1]);$('ammo').classList.toggle('many',wp.mag>10&&wp.mag<=40);$('ammo').classList.toggle('count',wp.mag>40);st.setProperty('--n',Math.ceil(wp.mag/2));$('ammo').innerHTML=wp.mag>40?`<i class="b"></i>${ammo}`:Array.from({length:wp.mag},(_,i)=>`<i class="b ${i<ammo?'':'off'}"></i>`).join('');$('ammo').setAttribute('aria-label',`Kalan mermi: ${ammo}`)}
 let tt;function toast(s){$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3200)}
 function setMode(m){mode=m;firing=false;document.body.classList.toggle('play',m==='play');$('start').hidden=m!=='idle';$('paused').hidden=m!=='pause';$('end').hidden=m!=='end';$('shop').hidden=m!=='shop';for(const k in keys)keys[k]=0;if(m==='play')cv.focus();if(m==='pause')$('resume').focus();if(m==='end')$('again').focus()}
-function drawShop(){$('purse').textContent=tl(money);drawGuns();
- $('tiers').innerHTML=TIERS.map((t,i)=>{const lack=t.cost-money,btn=i===tier?'Kullanılıyor':i<tier?'Alındı':i>tier+1?tl(t.cost):lack>0?tl(lack)+' eksik':'Al: '+tl(t.cost);
+function drawShop(){$('purse').textContent=exact(money)+' ₺';drawGuns();
+ $('tiers').innerHTML=TIERS.map((t,i)=>{const lack=BigInt(t.cost)-money,btn=i===tier?'Kullanılıyor':i<tier?'Alındı':i>tier+1?tl(t.cost):lack>0?tl(lack)+' eksik':'Al: '+tl(t.cost);
   return `<li class="${i===tier?'use':''}" style="--b1:${t.c[0]};--b2:${t.c[1]}"><i class="b"></i><div>${t.n}<b>Kazanç x${2**i}</b></div><button data-buy="${i}" class="hot" ${i===tier+1&&lack<=0?'':'disabled'}>${btn}</button></li>`}).join('')}
 /* silah listesi: alınanlar arasında "Kullan" ile geçilir */
-function drawGuns(){$('guns').innerHTML=GUNS.map((w,i)=>{const has=owned.includes(w.id),use=w===wp,lack=w.cost-money;
+function drawGuns(){$('guns').innerHTML=GUNS.map((w,i)=>{const has=owned.includes(w.id),use=w===wp,lack=BigInt(w.cost)-money;
   return `<li class="${use?'use':''}"><canvas width="336" height="${innerWidth>600?168:211}" data-g="${w.id}"></canvas><div>${w.n}<b>${gunInfo(w)}</b></div><button data-gun="${i}" class="${has?'':'hot'}" ${use||!has&&lack>0?'disabled':''}>${use?'Elinde':has?'Kullan':lack>0?tl(w.cost):'Al: '+tl(w.cost)}</button></li>`}).join('');
  document.querySelectorAll('[data-g]').forEach(c=>gunIcon(c,c.dataset.g))}
 function takeGun(i){const w=GUNS[i];if(mode!=='shop'||!w||w===wp)return;audio();
- if(!owned.includes(w.id)){if(money<w.cost)return;money-=w.cost;owned.push(w.id);[523,784,1047,1568].forEach((f,k)=>beep(f,.25,'triangle',.2,k*.08))}else noise(.06,2400,.4);
- wp=w;if(back==='pause'){ammo=0;reloadT=w.rl}else{ammo=w.mag;reloadT=0}save();hud();drawShop();$('shopClose').focus()}
+ if(!owned.includes(w.id)){if(money<w.cost)return;money-=BigInt(w.cost);owned.push(w.id);[523,784,1047,1568].forEach((f,k)=>beep(f,.25,'triangle',.2,k*.08))}else noise(.06,2400,.4);
+ wp=w;if(back==='pause'){ammo=0;reloadT=w.rl}else{ammo=w.mag;reloadT=0}save();hud();drawShop();$('shopClose').focus({preventScroll:true})}
 function tab(t){$('guns').hidden=t;$('tiers').hidden=!t;$('tabGuns').setAttribute('aria-pressed',!t);$('tabTiers').setAttribute('aria-pressed',t)}
-function openShop(){if(mode==='shop')return;back=mode==='play'?'pause':mode;drawShop();setMode('shop');$('shopClose').focus()}
-function buy(i){const t=TIERS[i];if(mode!=='shop'||i!==tier+1||!t||money<t.cost)return;audio();money-=t.cost;tier=i;save();hud();drawShop();
- [523,784,1047,1568].forEach((f,k)=>beep(f,.25,'triangle',.2,k*.08));$('shopClose').focus()}
+function openShop(){if(mode==='shop')return;back=mode==='play'?'pause':mode;drawShop();setMode('shop');$('shopClose').focus({preventScroll:true})}
+function buy(i){const t=TIERS[i];if(mode!=='shop'||i!==tier+1||!t||money<t.cost)return;audio();money-=BigInt(t.cost);tier=i;save();hud();drawShop();
+ [523,784,1047,1568].forEach((f,k)=>beep(f,.25,'triangle',.2,k*.08));$('shopClose').focus({preventScroll:true})}
 function begin(){audio();reset();setMode('play')}
 function pause(){if(mode==='play')setMode('pause');else if(mode==='pause')resume();else if(mode==='shop')setMode(back)}
 function resume(){audio();cool=.15;setMode('play')}
-function finish(){const isRec=score>record;if(isRec){record=score;try{localStorage.setItem('hedef-rekor',score)}catch(e){}}
+function finish(){const isRec=score>record;if(isRec){record=score;try{localStorage.setItem('hedef-rekor',String(score))}catch(e){}}
  $('endTitle').textContent=isRec?'Yeni kazanç rekoru':'Süre doldu';$('endScore').textContent='+'+tl(score);$('endInfo').textContent=`İsabet %${shots?Math.round(hits/shots*100):0} (${hits}/${shots}). En uzun seri ${best}. Cüzdanında ${tl(money)} var. Tek turda rekorun ${tl(record)}.`;
  [523,659,784,1047].forEach((f,i)=>beep(f,.3,'triangle',.2,i*.13));setMode('end')}
 let touch=false;
