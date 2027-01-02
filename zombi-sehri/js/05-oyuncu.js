@@ -59,7 +59,7 @@ const Player = {
     const trig = g.auto ? In.fire : In.fireHit || (TOUCH && In.fire); if (g.spin) { this.spin = clamp(this.spin + dt / g.spin * (In.fire && own > 0 && this.rel <= 0 ? 1 : -1.2), 0, 1); const o = this.models.minigun.gun.spin; o.rotation.z += this.spin * dt * 34; this.wh = (this.wh || 0) - dt; if (this.spin > .15 && this.wh < 0) { this.wh = .09; Snd.tone(120 + this.spin * 190, .12, { type: 'sawtooth', v: .05 }); } }
     if (trig && this.rel <= 0 && (!g.spin || this.spin >= 1)) { let n = 0; while (this.cd <= 0 && n++ < 3) { this.shoot(); if (!g.auto || this.own[this.cur] <= 0) break; if (this.cd > dt) break; } } if (own <= 0 && this.rel <= 0 && this.cd <= 0 && this.spare()) this.reload();
     /* açlık ve can */
-    this.food = Math.max(0, this.food - dt * (this.run ? .42 : .27)); if (this.food <= 0) { this.hp -= dt * .8; if (this.hp <= 0) { this.hp = 0; this.dead = true; Run.over('Açlıktan bayıldın'); } } else if (this.food > 45 && this.hp < 100) this.hp = Math.min(100, this.hp + dt * .55); if (this.hp < 30) { this.bt = (this.bt || 0) - dt; if (this.bt < 0) { this.bt = .95; Snd.beat(); } }
+    this.food = Math.max(0, this.food - dt * (this.run ? .28 : .18)); if (this.food <= 0) { this.hp -= dt * .8; if (this.hp <= 0) { this.hp = 0; this.dead = true; Run.over('Açlıktan bayıldın'); } } else if (this.food > 45 && this.hp < 100) this.hp = Math.min(100, this.hp + dt * .55); if (this.hp < 30) { this.bt = (this.bt || 0) - dt; if (this.bt < 0) { this.bt = .95; Snd.beat(); } }
     this.view(dt, fov, v);
   },
   view(dt, fov, v) {
