@@ -197,7 +197,9 @@ const wing = (ss, vert = false) => {
   return loft(ss.map(s => prof.map(([x, y]) => vert ? [s.x + y * s.t * s.c, s.y, s.z + x * s.c] : [s.x, s.y + y * s.t * s.c, s.z + x * s.c])));
 };
 const canvasTex = (w, h, f, rep) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(...rep); } return t; };
-const label = (txt, { w = 512, h = 128, bg = null, fg = '#fff', font = `400 ${Math.round(h * .66)}px "Titan One", "Arial Black", sans-serif`, glow } = {}) => canvasTex(w, h, x => { if (bg) { x.fillStyle = bg; x.fillRect(0, 0, w, h); } x.font = font; x.textAlign = 'center'; x.textBaseline = 'middle'; if (glow) { x.shadowColor = glow; x.shadowBlur = 24; } x.fillStyle = fg; x.fillText(txt, w / 2, h / 2 + 4, w * .94); });
+const label = (txt, { w = 512, h = 128, bg = null, fg = '#fff', font = `400 ${Math.round(h * .66)}px "Titan One", "Arial Black", sans-serif`, glow } = {}) => canvasTex(w, h, x => { if (bg) { x.fillStyle = bg; x.fillRect(0, 0, w, h); } x.font = font; x.textAlign = 'center'; x.textBaseline = 'middle'; if (glow) { x.shadowColor = glow; x.shadowBlur = 24; } x.fillStyle = fg; // İ harfi yazı tipinde olmadığı için noktası elle konur
+  const q = txt.replace(/İ/g, 'I'), W = x.measureText(q).width, fs = parseFloat(font.match(/([\d.]+)px/)[1]); x.translate(w / 2, h / 2 + 4); x.scale(Math.min(1, w * .94 / W), 1); x.fillText(q, 0, 0);
+  [...txt].forEach((c, i) => { if (c !== 'İ') return; const a = x.measureText(q.slice(0, i)).width, b = x.measureText(q.slice(0, i + 1)).width; x.beginPath(); x.arc((a + b - W) / 2, -fs * .52, fs * .1, 0, 7); x.fill(); }); });
 const sign = (txt, w, h, o = {}) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: label(txt, { w: 1024, h: Math.round(1024 * h / w), ...o }), transparent: !o.bg })); if (o.k) m.material.color.setScalar(o.k); return m; };
 
 /* ---------- Gökyüzü, bulut, uzaktaki yer ---------- */
